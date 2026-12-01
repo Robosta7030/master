@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { parse } from 'yaml';
-import { SetupOptionsSchema, type SetupOptions } from './types.js';
+import { SetupOptionsSchema, type SetupOptions } from './types.ts';
 
 export function loadConfig(configPath: string): SetupOptions {
   const content = readFileSync(resolve(configPath), 'utf-8');

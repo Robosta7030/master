@@ -1,4 +1,4 @@
-import type { WireGuardConfig } from './types.js';
+import type { WireGuardConfig } from './types.ts';
 
 export function generateServerConfig(config: WireGuardConfig): string {
   const lines: string[] = [];

@@ -1,5 +1,5 @@
 import { NodeSSH } from 'node-ssh';
-import type { ServerConfig, SetupOptions } from './types.js';
+import type { ServerConfig, SetupOptions } from './types.ts';
 
 export class SSHManager {
   private ssh: NodeSSH;
