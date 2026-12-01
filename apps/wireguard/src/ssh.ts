@@ -59,28 +59,27 @@ export class SSHManager {
     const sudo = options?.sudo ?? true;
     const fullCommand = sudo ? `sudo ${command}` : command;
 
+    const stream = await this.ssh.requestShell({ term: 'xterm-256color' });
+
     return new Promise((resolve, reject) => {
-      this.ssh.requestShell({ term: 'xterm-256color' }, (err, stream) => {
-        if (err) return reject(err);
-
-        let output = '';
-        stream.on('data', (data: string) => {
-          output += data;
-          if (data.includes('Password:') || data.includes('password:')) {
-            // Handle sudo password prompt if needed
-          }
-          options?.onStdout?.(data);
-        });
-
-        stream.on('close', (code: number) => {
-          resolve(code);
-        });
-
-        stream.on('error', reject);
-
-        stream.write(`${fullCommand}\n`);
-        stream.end();
+      let output = '';
+      stream.on('data', (data: Buffer) => {
+        const str = data.toString();
+        output += str;
+        if (str.includes('Password:') || str.includes('password:')) {
+          // Handle sudo password prompt if needed
+        }
+        options?.onStdout?.(str);
       });
+
+      stream.on('close', (code: number) => {
+        resolve(code);
+      });
+
+      stream.on('error', reject);
+
+      stream.write(`${fullCommand}\n`);
+      stream.end();
     });
   }
 

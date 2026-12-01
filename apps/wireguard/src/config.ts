@@ -88,6 +88,7 @@ export function parseConfig(configText: string): Partial<WireGuardConfig> {
       address: '',
       listenPort: 51820,
       mtu: 1420,
+      table: 'auto',
       preUp: [],
       postUp: [],
       preDown: [],

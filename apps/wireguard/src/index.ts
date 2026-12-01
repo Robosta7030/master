@@ -4,9 +4,9 @@ import { Command } from 'commander';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { SetupOptionsSchema, ServerConfigSchema, WireGuardConfigSchema } from './types.js';
-import { setupWireGuard } from './setup.js';
-import { loadConfig } from './config-loader.js';
+import { SetupOptionsSchema, ServerConfigSchema, WireGuardConfigSchema } from './types.ts';
+import { setupWireGuard } from './setup.ts';
+import { loadConfig } from './config-loader.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = resolve(__filename, '..');

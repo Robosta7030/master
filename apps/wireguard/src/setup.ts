@@ -1,6 +1,6 @@
-import { SSHManager } from './ssh.js';
-import { generateServerConfig, generateClientConfig } from './config.js';
-import type { SetupOptions, WireGuardConfig, ServerConfig } from './types.js';
+import { SSHManager } from './ssh.ts';
+import { generateServerConfig, generateClientConfig } from './config.ts';
+import type { SetupOptions, WireGuardConfig, ServerConfig } from './types.ts';
 
 export class WireGuardSetup {
   private ssh: SSHManager;
